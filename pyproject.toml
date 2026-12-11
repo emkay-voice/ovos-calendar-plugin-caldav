@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-calendar-plugin-caldav"
+version = "0.1.0a1"
+description = "CalDAV calendars and task lists for ovos-PHAL-plugin-calendar: Nextcloud, iCloud, Fastmail, Radicale and more, straight from the server - read and write. Made for Emkay."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "calendar", "lists", "todo", "caldav", "nextcloud", "icloud", "fastmail", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "ovos-PHAL-plugin-calendar>=0.1.3",
+    "caldav>=2",
+    "icalendar>=6",
+    "recurring-ical-events>=2",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "radicale>=3", "ovos-PHAL-plugin-peers>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-calendar-plugin-caldav"
+Issues = "https://github.com/emkay-voice/ovos-calendar-plugin-caldav/issues"
+Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-calendar/blob/main/SPEC.md"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-calendar-plugin-caldav/main/icon.png"
+
+[project.entry-points."opm.calendar"]
+caldav = "ovos_calendar_plugin_caldav:CalDavSource"
+
+[tool.setuptools]
+packages = ["ovos_calendar_plugin_caldav"]
