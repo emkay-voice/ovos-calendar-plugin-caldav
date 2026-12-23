@@ -94,7 +94,7 @@ class CalDavSource(CalendarSource):
         if found and time.time() - at < COLLECTIONS_FOR:
             return found
         if not self.url:
-            raise SourceError("source_unavailable", "no CalDAV address")
+            raise SourceError("not_connected", "no CalDAV address")   # nobody set one up: left out quietly
         import caldav
         with _speaking():
             if self._client is None:
