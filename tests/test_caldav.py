@@ -190,3 +190,13 @@ def test_with_the_real_peers(plugin, tmp_path, server, monkeypatch):
     finally:
         pi.close()
         tab.close()
+
+
+def test_never_set_up_is_not_away():
+    """A house with no CalDAV server has nothing that can't be reached."""
+    import pytest
+    from ovos_calendar_plugin_caldav import CalDavSource
+    from ovos_phal_plugin_calendar.source import SourceError
+    with pytest.raises(SourceError) as e:
+        CalDavSource({}).lists()
+    assert e.value.code == "not_connected"

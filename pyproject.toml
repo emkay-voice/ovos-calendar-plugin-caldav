@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-calendar-plugin-caldav"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "CalDAV calendars and task lists for ovos-PHAL-plugin-calendar: Nextcloud, iCloud, Fastmail, Radicale and more, straight from the server - read and write. Made for Emkay."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Office/Business :: Scheduling",
 ]
 dependencies = [
-    "ovos-PHAL-plugin-calendar>=0.1.4",
+    "ovos-PHAL-plugin-calendar>=0.1.5",
     "caldav>=2",
     "icalendar>=6",
     "recurring-ical-events>=2",
