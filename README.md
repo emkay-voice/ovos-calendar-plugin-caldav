@@ -32,24 +32,7 @@ on the server.
 
 On the control panel's **Calendar** page, **CalDAV**: the address, the user
 name and the password. The password is kept by the calendar plugin, readable
-only by OVOS, and never shown again. Or in `mycroft.conf`:
-
-```json
-"PHAL": {
-  "ovos-PHAL-plugin-calendar": {
-    "sources": {
-      "caldav": {
-        "url": "https://cloud.example.org/remote.php/dav",
-        "username": "andreas",
-        "people": {"Emil": "Emil"}
-      }
-    }
-  }
-}
-```
-
-`people` says whose a calendar is, by its title, for "what does Emil have
-tomorrow?".
+only by OVOS, and never shown again.
 
 | Server | Address | Password |
 |---|---|---|
@@ -60,6 +43,43 @@ tomorrow?".
 
 An address with `http://` is allowed (a server on your own network) – the
 password then goes over it unencrypted.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-calendar` → `sources` → `caldav`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `url` | not set | The server's address, from the table above |
+| `username` | not set | Your user name |
+| `password` | not set | Best an app password made for this device |
+| `people` | `{}` | Whose a calendar is, by the calendar's title, for "what does Emil have tomorrow?" |
+| `enabled` | `true` | The source itself. `false` turns it off |
+
+For example, a Nextcloud, with Emil's calendar:
+
+```json
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-calendar": {
+      "sources": {
+        "caldav": {
+          "url": "https://cloud.example.org/remote.php/dav",
+          "username": "andreas",
+          "password": "YOUR-APP-PASSWORD",
+          "people": {
+            "Emil": "Emil"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
+
+What the control panel sets goes over what is in the file.
 
 ## Shared by the house
 
